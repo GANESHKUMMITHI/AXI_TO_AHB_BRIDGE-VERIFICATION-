@@ -23,36 +23,6 @@ uvm_analysis_port #(axi_rst_trans) axi_rst_mp;
 		super.connect_phase(phase);
 			vif=axi_rst_cfgh.vif4;
 	endfunction
-	
-/*	task run_phase(uvm_phase phase);
-		super.run_phase(phase);
-	 begin
-axi_rst_trans xtn;
-xtn=axi_rst_trans::type_id::create("xtn");
-            @(vif.axi_rst_mon_cb);
-
-            $display("TIME=%0t AXI ARESETN=%b",
-                     $time,
-                     vif.axi_rst_mon_cb.aresetn);
-
-            if(vif.axi_rst_mon_cb.aresetn == 1'b0)begin
-			xtn.aresetn = vif.axi_rst_mon_cb.aresetn ;
-
-               		 `uvm_info("AXI_RST_MON", "RESET ASSERTED", UVM_LOW)
-		end
-            else if(vif.axi_rst_mon_cb.aresetn == 1'b1)begin
-			xtn.aresetn = vif.axi_rst_mon_cb.aresetn ;
-
-                `uvm_info("AXI_RST_MON", "RESET RELEASED", UVM_LOW)
-		end
-            else
-                `uvm_error("AXI_RST_MON",
-                           "RESET SIGNAL IS X OR Z")
-//	axi_rst_mp.write(xtn);
-
-        end
-	axi_rst_mp.write(xtn);
-	endtask*/
 task run_phase(uvm_phase phase);
   axi_rst_trans xtn;
 
@@ -63,13 +33,6 @@ task run_phase(uvm_phase phase);
 
     xtn = axi_rst_trans::type_id::create("xtn", this);
     xtn.aresetn = vif.axi_rst_mon_cb.aresetn;
-
-   /* case (vif.axi_rst_mon_cb.aresetn)
-      1'b0: `uvm_info("AXI_RST_MON", "RESET ASSERTED", UVM_LOW)
-      1'b1: `uvm_info("AXI_RST_MON", "RESET RELEASED", UVM_LOW)
-      default: `uvm_error("AXI_RST_MON", "HRESETn IS X OR Z")
-    endcase*/
-
     axi_rst_mp.write(xtn);
   end
 endtask
