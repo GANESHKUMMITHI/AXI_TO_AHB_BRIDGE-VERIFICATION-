@@ -9,8 +9,6 @@ class env extends uvm_env;
 	scoreboard sbh;
 	
 	env_config env_cfgh;
-	
-//	int no_of_duts=1;
 
 	function new(string name="env",uvm_component parent);
 		super.new(name,parent);
@@ -21,8 +19,6 @@ class env extends uvm_env;
 		
 		if(!uvm_config_db#(env_config)::get(this,"","env_config",env_cfgh))
 			`uvm_fatal(get_type_name(),"HAVE YOU SET ENVIRONMENT_CONFIGURATION ?")
-
-	//	env_cfgh.no_of_duts=no_of_duts;
 		
 		if(env_cfgh.has_axi_agent)
 			begin				
